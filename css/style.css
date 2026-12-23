@@ -1,0 +1,911 @@
+/*========================
+    1. CSS RESET
+==========================*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*=========================
+    2. CSS VARIABLES
+==========================*/
+
+:root {
+    --primary-color:#2563eb;
+    --dark-color: #0f172a;
+    --text-color: #334155;
+    --light-color: #f1f5f9;;
+    --white-color: #ffffff;
+
+    --section-spacing: 64px;
+    --container-width: 1100px;
+
+    --heading-size: 32px;
+    --subheading-size: 24px;
+    --body-size: 16px;
+    
+    --heading-margin: 12px;
+    --content-margin: 24px;
+}
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --dark-color: #f8fafc;
+    --text-color: #cbd5e1;
+    --light-color: #0f172a;
+    --white-color: #1e293b;
+}
+
+/*========================
+    3. GLOBAL STYLES
+==========================*/
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: var(--body-size);
+}
+
+.about h2, .skills h2, .projects h2, .experience h2, .contact h2 {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 0px;
+}
+
+.about h2::after, .skills h2::after, .projects h2::after,
+.experience h2::after, .contact h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    clip-path: polygon( 0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+
+
+/*========================
+    4. CONTAINER
+==========================*/
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+}
+
+/*==============================
+    5. HEADER AND NAVIGATION
+================================*/
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--white-color);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links a::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-links a:hover::after, 
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-color);
+    text-decoration: none;
+}
+
+.theme-toggle {
+    padding: 8px 16px;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    }
+
+.theme-toggle:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/*=========================
+    6. HERO SECTION
+==========================*/
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: var(--white-color);
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 16px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 115%;
+    height: 430px;
+    top: -260px;
+    left: -5%;
+
+    background:
+    radial-gradient(ellipse at 75% 25%,
+        rgba(37, 99, 235, 0.45), transparent 48%),
+
+    linear-gradient(115deg,#eaf3ff 5%, #c5ddff 40%,
+        #93c5fd 75%, #dbeafe 100%);
+    border-radius: 0 0 50% 50%;
+    transform: rotate(-5deg);
+    z-index: 0;
+    animation: wave-one 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 115%;
+    height: 370px;
+    top: -220px;
+    left: -8%;
+
+    background: linear-gradient(115deg,
+        rgba(255, 255, 255, 0.75) 5%,
+        rgba(219, 234, 254, 0.55) 45%,
+        rgba(96, 165, 250, 0.35) 85%);
+
+    border-radius: 0 0 45% 55% / 0 0 55% 45%;
+    transform: rotate(6deg);
+    z-index: 0;
+    animation: wave-two 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes wave-one {
+    from {
+        transform: translateX(-8%) translateY(0) rotate(-5deg);
+        border-radius: 0 0 48% 52% / 0 0 45% 55%;
+    }
+    to {
+        transform: translateX(8%) translateY(8px) rotate(-4deg);
+        border-radius: 0 0 55% 45% / 0 0 58% 42%;
+    }
+}
+
+@keyframes wave-two {
+    from {
+        transform: translate3d(5%, 15px, 0) rotate(7deg);
+        border-radius: 0 0 45% 55% / 0 0 55% 45%;
+    }
+    to {
+        transform: translate3d(-5%, -10px, 0) rotate(5deg);
+        border-radius: 0 0 55% 45% / 0 0 45% 55%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after, .wave-path {
+        animation: none;
+    }
+}
+
+.hero .container > p:first-child {
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    color: var(--dark-color);
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    font-size: 28px;
+    color: var(--primary-color);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.hero p {
+    color: var(--text-color);
+    max-width: 450px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.primary-button, .secondary-button {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600; 
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.secondary-button {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.primary-button:hover {
+    background-color: var(--dark-color);
+    transform: translateY(-3px);
+}
+.secondary-button:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    transform: translateY(-3px);
+}
+
+.hero-divider {
+    position: absolute;
+    bottom: 0;
+    width: 120%;
+    height: 50px;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.wave-path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: divider-wave 5s ease-in-out infinite alternate;
+}
+
+@keyframes divider-wave {
+    from {
+        transform: translateX(-12px) scaleY(0.3);
+    }
+    to {
+        transform: translateX(12px) scaleY(0.8);
+    }
+}
+
+
+/*=========================
+    7. ABOUT SECTION    
+==========================*/
+
+.about {
+    padding: var(--section-spacing) 0;
+    background-color: var(--white-color);
+    margin-top: 0px;
+}
+
+.about h2 {
+    font-size: var(--heading-size);
+    color: var(--dark-color);
+    margin-bottom: var(--heading-margin);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.about p {
+    max-width: 800px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.about p:last-of-type {
+    margin-bottom: 0;
+}
+
+/*=========================
+    8. SKILLS SECTION
+==========================*/
+
+.skills {
+    padding: var(--section-spacing) 0;
+    background-color: var(--light-color);
+}
+
+.skills h2 {
+    font-size: var(--heading-size);
+    color: var(--dark-color);
+    margin-bottom: var(--heading-margin);
+}
+
+.skills p {
+    max-width: 800px;
+    margin-bottom: var(--content-margin);
+}
+
+.skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.skills li {
+    list-style: none;
+    color: var(--dark-color);
+    background-color: var(--white-color);
+    padding: 10px 20px;
+    border: 1px solid #bfdbfe;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.12);
+}
+
+/*=========================
+    9. PROJECTS SECTION 
+==========================*/
+
+.projects {
+    padding: var(--section-spacing) 0;
+    background-color: var(--white-color);
+}
+
+.projects h2 {
+    font-size: var(--heading-size);
+    color: var(--dark-color);
+    margin-bottom: var(--heading-margin);
+}
+
+.projects .container > p {
+    max-width: 800px;
+    margin-bottom: var(--content-margin);
+}
+
+.projects-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.projects-item {
+    display:flex;
+    flex-direction: column;
+    flex: 1 1 280px;
+    background-color: var(--light-color);
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projects-item h3 {
+    font-size: var(--subheading-size);
+    color: var(--dark-color);
+    margin-bottom: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.projects-item p {
+    font-size: 15px;
+    color: var(--text-color);
+    margin: 0 0 16px;
+    line-height: 1.7;
+}
+
+.projects-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.10);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.project-links a {
+    text-decoration: none;
+    color: var(--white-color);
+    background-color: var(--primary-color);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.project-links a.secondary-link {
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.project-links a:hover {
+    background-color: var(--dark-color);
+    color: var(--white-color);
+}
+
+.project-links a.secondary-link:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* Project image carousel */
+.project-carousel {
+    width: 100%;
+    height: 170px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background-color: var(--light-color);
+}
+
+.carousel-slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+/* Carousel navigation dots */
+.carousel-indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.carousel-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-dot.active {
+    background-color: var(--primary-color);
+    transform: scale(1.25);
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/*============================
+    10. EXPERIENCE SECTION
+==============================*/
+
+.experience {
+    padding: var(--section-spacing) 0;
+    background-color: var(--light-color);
+}
+
+.experience h2 {
+    font-size: var(--heading-size);
+    color: var(--dark-color);
+    margin-bottom: var(--heading-margin);
+}
+
+.experience .container > p {
+    max-width: 800px;
+    margin-bottom: var(--content-margin);
+}
+
+.experience-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.experience-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 280px;
+    background-color: var(--white-color);
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-item h3 {
+    font-size: var(--subheading-size);
+    color: var(--dark-color);
+    text-align: left;
+    margin-top: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.experience-item p {
+    font-size: 15px;
+    color: var(--text-color);
+    text-align: left;
+    margin-bottom: 16px;
+    line-height: 1.7;
+}
+
+.experience-item .experience-place {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.experience-item .experience-date {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.experience-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.10);
+}
+
+/*=========================
+    11. CONTACT SECTION
+==========================*/
+
+.contact {
+    padding: var(--section-spacing) 0;
+    background-color: var(--white-color);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: var(--heading-size);
+    color: var(--dark-color);
+    margin-bottom: var(--heading-margin);
+}
+
+.contact .container > p {
+    max-width: 600px;
+    margin: 0 auto var(--content-margin) auto;
+    line-height: 1.7;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 13px 26px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-button:hover {
+    background-color: var(--dark-color);
+    color: var(--white-color);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--dark-color);
+}
+
+.site-footer {
+    padding: 24px 0;
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Back to top button */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+
+
+/*=====================
+    MEDIA QUERY
+=====================*/
+
+@media (max-width: 768px) {
+
+ :root { --section-spacing: 30px;}
+
+    
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    position: relative;
+}
+
+.logo {
+    margin-left: 10px;
+}
+
+.nav-actions {
+    margin-right: 10px;
+}
+
+
+.nav-links {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 240px;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 20px;
+    margin: 0;
+
+    background-color: var(--white-color);
+    border: 1px solid #e2e8f0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.12);
+
+    transform: scale(0.85);
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.25s ease,
+        visibility 0.35s ease;
+
+    z-index: 999;
+}
+
+.nav-links.active {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.nav-links li {
+    width: 100%;
+}
+
+.nav-links a {
+    display: block;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.menu-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+    .hero {
+        min-height: auto;
+        padding: 48px 20px;
+    }
+
+    .hero::before {
+        top: -380px;
+    }
+    
+    .hero::after {
+        top: -300px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .about, .skills, .projects, .experience, .contact {
+        padding-top: 16px;
+        padding-bottom: 30px;
+    }
+
+}
+
+.experience .container > h2 {
+    font-size: 28px;
+}
